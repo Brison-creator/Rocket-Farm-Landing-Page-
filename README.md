@@ -29,12 +29,12 @@ Seven pages (plus the 404) share one stylesheet and one script:
 | `/spaces/`      | `spaces/index.html`     | Launch Pods: grouped feature list, floor plan, concept renderings, the monthly rate, cards for pods 01-12 |
 | `/plan/`        | `plan/index.html`       | Site plan in words with the aerial rendering, Phase 1, Phase 2, later phases and the view deck |
 | `/directions/`  | `directions/index.html` | Louisiana map, distances, live-drive-time links, the gate |
-| `/faq/`         | `faq/index.html`        | The FAQ with matching FAQPage schema, and the park rules behind a lowercase "policy" toggle at the bottom |
+| `/faq/`         | `faq/index.html`        | The FAQ with matching FAQPage schema |
 | `/kaplan/`      | `kaplan/index.html`     | Where to eat in Kaplan: local restaurants with map links |
 | `/starbase-louisiana/` | `starbase-louisiana/index.html` | Staying near Starbase Louisiana: distances, Launch Pods, who stays, questions with FAQPage schema |
 
 `assets/site.css` holds all styling and `assets/site.js` all behaviour (scroll
-reveal, form, mobile menu, rules index, day/night sky, crew button). Each script block checks for the elements it needs, so it is safe on
+reveal, form, mobile menu, day/night sky, crew button). Each script block checks for the elements it needs, so it is safe on
 every page. The header and footer live once each in `partials/header.html` and
 `partials/footer.html`; `python3 build.py` stamps them into every page between
 the `<!-- header -->` and `<!-- footer -->` markers, setting the current-page
@@ -140,39 +140,13 @@ pick one:
 With either one, delete the form-handling block at the end of the `<script>` —
 it calls `preventDefault()` and would stop the real submission.
 
-## Park rules
+## Rules and rental terms
 
-The park rules sit at the bottom of the FAQ page (`/faq/#rules`) behind a
-single lowercase "policy" toggle, as small lowercase fine print. They cover the
-general rules every guest follows: who may stay, launches and access, quiet
-hours and conduct, keeping the Launch Pod clean, power and water, pets, fire,
-weather and evacuation, marsh-country safety, and damage and enforcement.
-
-Payment and rental terms (rent, deposits, late charges, notice) are not on the
-site. Set them with the rates, keep the signable copy outside this public repo,
-and have a Louisiana attorney read it before the first guest signs. When
-someone submits the reservation form, reply with the rules attached and the
-invitation below.
-
-Subject: Your Rocket Farm reservation — next steps
-
-> Hi [name],
->
-> Thanks for reaching out about a Launch Pod at Rocket Farm. We'd be glad to have
-> you. I've attached our park rules so you can read exactly how Rocket Farm
-> runs before you commit to anything: quiet hours 10 PM to 7 AM, keep your
-> Launch Pod clean, and look out for each other. It's plain English and it's the
-> same for everyone.
->
-> Here are our rates and how to hold a Launch Pod: [current rates and
-> reservation terms]. If we can't deliver the Launch Pod, any deposit comes back
-> in full.
->
-> If anything in the rules raises a question, reply here or call me at
-> [phone]. Looking forward to seeing you on Farmer Road.
->
-> [Your name]
-> Rocket Farm LLC · 10729 Farmer Road, Kaplan, LA 70548
+No park rules, house rules, lease terms, deposits or cancellation rules are on
+the site. The old park rules block was removed from the FAQ page, and the site
+says "Rental terms are being finalized." wherever terms come up. Keep it that
+way until a Louisiana attorney has reviewed the signable copy, and keep that
+copy outside this public repo.
 
 ## Deploying to therocketfarm.com
 

@@ -103,28 +103,7 @@ var yr = document.getElementById('year'); if (yr) yr.textContent = new Date().ge
 })();
 
 /* ------------------------------------------------------------------
-   5. Section index on the rules page
------------------------------------------------------------------- */
-(function () {
-  var links = [].slice.call(document.querySelectorAll('.toc ol a'));
-  if (!links.length || !('IntersectionObserver' in window)) return;
-  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-  var cur = -1;
-  function set(i) {
-    if (i === cur) return; cur = i;
-    links.forEach(function (a, k) { a.classList.toggle('cur', k === i); });
-    var a = links[i]; if (a && a.scrollIntoView && window.innerWidth < 980) {
-      a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-    }
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) set(secs.indexOf(e.target)); });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  secs.forEach(function (s) { if (s) io.observe(s); });
-})();
-
-/* ------------------------------------------------------------------
-   6. Day / night sky: re-check the Central-time clock each minute unless
+   5. Day / night sky: re-check the Central-time clock each minute unless
       the visitor has chosen one with the header toggle.
 ------------------------------------------------------------------ */
 (function () {
@@ -157,7 +136,7 @@ var yr = document.getElementById('year'); if (yr) yr.textContent = new Date().ge
 })();
 
 /* ------------------------------------------------------------------
-   7. Crew booking button pre-selects the reason on the form
+   6. Crew booking button pre-selects the reason on the form
 ------------------------------------------------------------------ */
 (function () {
   var a = document.querySelector('[data-reason]'), sel = document.getElementById('reason');
