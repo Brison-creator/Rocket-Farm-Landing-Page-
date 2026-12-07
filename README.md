@@ -13,9 +13,11 @@ reads it as a trailer, RV or prefab. After that it is "Launch Pod(s)" or
 Phase 1 is pods 01-06 (north row), Phase 2 is pods 07-12 (south row, on the
 pond). Space is held for six more; the general store is a later phase. Each pod
 is 16 x 24 ft (384 sq ft) plus an 8 x 16 ft screened porch, raised about 8 ft
-on wood posts, fully furnished, and sleeps up to four. Rates: $129 per night,
-$699 per week, $2,700 per month for 30 nights or more, with electricity, water,
-sewer and trash included.
+on wood posts, fully furnished, and sleeps up to four. Rocket Farm opens as
+long-term rentals only: Launch Pods rent by the month and the minimum stay is
+30 nights. The only rate is $2,700 per month (works out to $90 a night), with
+electricity, water, sewer and trash included. There are no nightly or weekly
+rates, and the copy is not aimed at short-stay visitors.
 
 ## Site structure
 
@@ -23,8 +25,8 @@ Seven pages (plus the 404) share one stylesheet and one script:
 
 | URL             | File                    | What's on it                                         |
 |-----------------|-------------------------|------------------------------------------------------|
-| `/`             | `index.html`            | Hero, at-a-glance stats, what a Launch Pod is, rates table, who it's for, location with the town sign, the phases and planned extras, crew and corporate block booking, reservation form |
-| `/spaces/`      | `spaces/index.html`     | Launch Pods: grouped feature list, floor plan, concept renderings, rates table, cards for pods 01-12 |
+| `/`             | `index.html`            | Hero, at-a-glance stats, what a Launch Pod is, the monthly rate, who it's for, location with the town sign, the phases and planned extras, crew and corporate block booking, reservation form |
+| `/spaces/`      | `spaces/index.html`     | Launch Pods: grouped feature list, floor plan, concept renderings, the monthly rate, cards for pods 01-12 |
 | `/plan/`        | `plan/index.html`       | Site plan in words with the aerial rendering, Phase 1, Phase 2, later phases and the view deck |
 | `/directions/`  | `directions/index.html` | Louisiana map, distances, live-drive-time links, the gate |
 | `/faq/`         | `faq/index.html`        | The FAQ with matching FAQPage schema, and the park rules behind a lowercase "policy" toggle at the bottom |
@@ -73,13 +75,13 @@ sixes to keep the rows even. The pod count also appears as plain text on the
 home page, the plan page, the Starbase Louisiana page and the FAQ. Search for
 "12", "twelve" and "six" when the count changes.
 
-**Rates** are in a `table.rates` on the home page and on `/spaces/`, and repeated
-in the hero, the "who it's for" cards, the plan page, the Starbase Louisiana page
-and the FAQ (keep each FAQ answer's visible text and JSON-LD text identical).
-The `priceRange` in the home page JSON-LD is `$90-$129`. Under each table is
-the line "Rates do not include any applicable taxes. Rental terms are being
-finalized." Lease terms, deposits and cancellation rules stay off the site until
-the attorney has reviewed them.
+**The rate** is in a `.rate-block` on the home page and on `/spaces/`, and
+repeated in the hero, the "who it's for" cards, the plan page, the Starbase
+Louisiana page and the FAQ (keep each FAQ answer's visible text and JSON-LD text
+identical). The `priceRange` in the home page JSON-LD is `$2,700 per month`.
+Under each rate block is the line "Rates do not include any applicable taxes.
+Rental terms are being finalized." Lease terms, deposits and cancellation rules
+stay off the site until the attorney has reviewed them.
 
 **Concept renderings.** The `launch-pod*-concept*.webp` images in `img/` are 3D
 renderings, not photos. Every one carries a caption saying it is a concept
@@ -298,7 +300,7 @@ Rich Results Test on the live URL to confirm both JSON-LD blocks parse.
 - A JSON-LD `LodgingBusiness` block in `<head>` of the home page carries the
   address and Launch Pod features for local search results; the other pages point
   to it. Keep its `email` and address in step with the page if you change
-  them, and update `priceRange` if the rates change.
+  them, and update `priceRange` if the rate changes.
 
 ## Accessibility and robustness
 
