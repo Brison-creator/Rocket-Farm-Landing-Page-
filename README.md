@@ -1,25 +1,27 @@
 # Rocket Farm — landing page
 
-The website for **Rocket Farm LLC**, a full-hookup RV park in development at
-10729 Farmer Road, Kaplan, Louisiana (Vermilion Parish). Static HTML, no build
+The website for **Rocket Farm LLC**, small 400-square-foot cabins in development
+at 10729 Farmer Road, Kaplan, Louisiana (Vermilion Parish). Phase 1 is six
+cabins on pier-and-beam foundations, facing south, each with a porch and its own
+parking; more cabins come in later phases. Static HTML, no build
 step, no framework: GitHub Pages serves the files as they are.
 
 ## Site structure
 
-Six pages share one stylesheet and one script:
+Seven pages (plus the 404) share one stylesheet and one script:
 
 | URL             | File                    | What's on it                                         |
 |-----------------|-------------------------|------------------------------------------------------|
-| `/`             | `index.html`            | Hero, at-a-glance stats, who it's for, crew and corporate block booking, rate cards, six amenities, location with the town sign, reservation form |
-| `/spaces/`      | `spaces/index.html`     | Interactive site map, every space and its rate, what's included, full amenities |
-| `/plan/`        | `plan/index.html`       | Phase 1, Phase 2 and the view deck                   |
+| `/`             | `index.html`            | Hero, at-a-glance stats, who it's for, the cabins in brief, location with the town sign, the planned extras, crew and corporate block booking, reservation form |
+| `/spaces/`      | `spaces/index.html`     | The cabins: what a cabin is, the six Phase 1 cabins, monthly and nightly stays, rates coming soon |
+| `/plan/`        | `plan/index.html`       | Phase 1 (six cabins), later phases and the view deck |
 | `/directions/`  | `directions/index.html` | Louisiana map, distances, live-drive-time links, the gate |
 | `/faq/`         | `faq/index.html`        | The FAQ with matching FAQPage schema, and the park rules behind a lowercase "policy" toggle at the bottom |
 | `/kaplan/`      | `kaplan/index.html`     | Where to eat in Kaplan: local restaurants with map links |
+| `/starbase-louisiana/` | `starbase-louisiana/index.html` | Staying near Starbase Louisiana: distances, the cabins, who stays, questions with FAQPage schema |
 
-`assets/site.css` holds all styling and `assets/site.js` all behaviour (site
-map, filters, tooltip, scroll reveal, form, mobile menu, day/night sky, crew
-button). Each script block checks for the elements it needs, so it is safe on
+`assets/site.css` holds all styling and `assets/site.js` all behaviour (scroll
+reveal, form, mobile menu, rules index, day/night sky, crew button). Each script block checks for the elements it needs, so it is safe on
 every page. The header and footer live once each in `partials/header.html` and
 `partials/footer.html`; `python3 build.py` stamps them into every page between
 the `<!-- header -->` and `<!-- footer -->` markers, setting the current-page
@@ -40,33 +42,37 @@ menu) stores a choice in that browser, and the footer offers "Back to
 automatic". Theme colours are CSS tokens (`--ink-rgb`, `--bg-rgb`, and the
 named ones) under `:root[data-theme="day"]` at the end of `site.css`.
 
-## Editing the spaces
+## Editing the cabins
 
-**The lot table in `spaces/index.html` is the single source of truth.** The site
-map is generated from it at page load, so the map, the tooltips and the filter
-counts can never disagree with the table. Each row looks like this:
+The cabins page (`spaces/index.html`, still served at `/spaces/` so old links
+keep working) is plain HTML, with no script behind it. Each Phase 1 cabin is one
+card in the `.cabin-grid` block:
 
 ```html
-<tr data-lot="A5" data-row="A" data-amps="50" data-term="monthly">
-  <td class="lot-id">A5</td> ...
-</tr>
+<article class="cabin">
+  <div class="card-icon" aria-hidden="true"><svg ...></svg></div>
+  <h3>Cabin 1</h3>
+  <p>400 sq ft &middot; pier and beam &middot; south-facing porch &middot; own parking</p>
+  <span class="cabin-tag">Phase 1</span>
+</article>
 ```
 
-| Attribute   | Values                | Effect                                        |
-|-------------|-----------------------|-----------------------------------------------|
-| `data-lot`  | e.g. `A5`             | Label on the map and in the table             |
-| `data-row`  | `A` or `B`            | Which row of the map the space is drawn in    |
-| `data-amps` | `50` or `30`          | Colour on the map, service shown in the table |
-| `data-term` | `monthly` or `nightly`| Colour, filter grouping, tooltip label        |
+To add a cabin, copy a card and change its number and tag. The grid is two
+columns on a phone and three from 760px up, so add cards in threes to keep the
+rows even. The cabin count also appears as plain text on the home page (hero
+intro, stat strip, "who it's for" copy and the dream road), the plan page, the
+Starbase Louisiana page and the FAQ answer "What are the cabins like?" (keep its
+visible text and its JSON-LD text identical). Search for "six" and "6" when the
+count changes.
 
-Adding or removing a `<tr>` adds or removes a pad on the map automatically. If
-you do, update the hard-coded counts in the filter chips, the `.tally` line and
-the stat strip on the home page, which are plain text.
+**Rates are deliberately not on the site yet.** Every page says "rates are
+coming soon". When they are set, add them in one place and decide whether they
+also belong in the FAQ answer "How much is a monthly cabin in Kaplan?" (keep its
+visible text and its JSON-LD text identical).
 
-**Rates are deliberately not on the site** while pricing is being reworked.
-When they are set, add them in one place and decide whether they also belong
-in the FAQ answer "How much is a monthly RV space in Kaplan?" (keep its visible
-text and its JSON-LD text identical).
+**Planned, not built.** Free Starlink Wi-Fi, the gated entrance, the general
+store, the fire pit and the mini observatory are labelled "planned, not built
+yet" wherever they appear. Drop the label as each one is finished.
 
 ## Contact address
 
@@ -92,7 +98,7 @@ branded address is the only one visitors ever see.
 **If a deposit is ever taken online:** create a Stripe Payment Link (or Square /
 PayPal) and set `PAY_LINK` in `assets/site.js`; a "Pay your deposit" button
 appears under the form. Whatever the terms, keep the promise that a deposit is
-refunded in full if Rocket Farm does not open or cannot deliver the space. A
+refunded in full if Rocket Farm does not open or cannot deliver the cabin. A
 deposit kept when the business fails to deliver is not enforceable and is the
 textbook chargeback case.
 
@@ -115,39 +121,39 @@ pick one:
 With either one, delete the form-handling block at the end of the `<script>` —
 it calls `preventDefault()` and would stop the real submission.
 
-## Park rules and the site agreement
+## Park rules
 
-The Master Rules, Policies & Monthly Site Agreement sits at the bottom of the
-FAQ page (`/faq/#rules`) behind a single lowercase "policy" toggle, as small
-lowercase fine print generated from the same source as the Word file. The signable Word file itself stays off
-the site: when someone submits the reservation form, reply with it attached
-and the invitation below. Keep the file outside this public repo.
+The park rules sit at the bottom of the FAQ page (`/faq/#rules`) behind a
+single lowercase "policy" toggle, as small lowercase fine print. They cover the
+general rules every guest follows: who may stay, launches and access, quiet
+hours and conduct, keeping the cabin clean, power and water, pets, fire,
+weather and evacuation, marsh-country safety, and damage and enforcement.
+
+Payment and rental terms (rent, deposits, late charges, notice) are not on the
+site. Set them with the rates, keep the signable copy outside this public repo,
+and have a Louisiana attorney read it before the first guest signs. When
+someone submits the reservation form, reply with the rules attached and the
+invitation below.
 
 Subject: Your Rocket Farm reservation — next steps
 
 > Hi [name],
 >
-> Thanks for reaching out about a space at Rocket Farm. We'd be glad to have
-> you. I've attached our park rules and monthly site agreement so you can read
-> exactly how the park runs before you commit to anything: rent on the 1st,
-> quiet hours 10 PM to 7 AM, keep your site clean, and look out for each other.
-> It's plain English and it's the same for everyone.
+> Thanks for reaching out about a cabin at Rocket Farm. We'd be glad to have
+> you. I've attached our park rules so you can read exactly how Rocket Farm
+> runs before you commit to anything: quiet hours 10 PM to 7 AM, keep your
+> cabin clean, and look out for each other. It's plain English and it's the
+> same for everyone.
 >
-> Here are our rates and how to hold a space: [current rates and
-> reservation terms]. If we can't deliver the space, any deposit comes back
+> Here are our rates and how to hold a cabin: [current rates and
+> reservation terms]. If we can't deliver the cabin, any deposit comes back
 > in full.
 >
-> If anything in the agreement raises a question, reply here or call me at
+> If anything in the rules raises a question, reply here or call me at
 > [phone]. Looking forward to seeing you on Farmer Road.
 >
 > [Your name]
 > Rocket Farm LLC · 10729 Farmer Road, Kaplan, LA 70548
-
-The agreement was restructured around Louisiana law (stipulated late charges
-set on the signature page and capped at 20% of rent, a separately initialed waiver of the notice to vacate,
-no self-help removal, a security deposit handled under R.S. 9:3251-3254, no
-advance release for physical injury). It is still not legal advice; have a
-Louisiana attorney read it once before the first occupant signs.
 
 ## Deploying to therocketfarm.com
 
@@ -218,7 +224,7 @@ labelled as such on the page.
 1. `10729 Farmer Road` is not in OpenStreetMap, and a new rural parcel is often
    missing or mis-pinned in Google Maps too. Open the Directions link yourself
    and confirm it lands at the right gate. If it does not, create a Google
-   Business Profile for the park — that gives you a verified pin you control.
+   Business Profile for Rocket Farm — that gives you a verified pin you control.
 2. Once the entrance is surveyed and staked, send the coordinates and they can
    be dropped straight into the links, which removes the geocoding guesswork
    entirely.
@@ -242,15 +248,15 @@ critical path, which is the single biggest lever on mobile LCP here.
 viewport on focus. Every touch target is at least 44px high at 320-430px. No
 horizontal overflow at any width from 320px up.
 
-**Structured data:** two JSON-LD blocks — a `Campground` with address,
-`areaServed` and amenity list (no prices while rates are reworked), and a `FAQPage` mirroring the visible FAQ. The schema questions
+**Structured data:** two JSON-LD blocks — a `LodgingBusiness` with address,
+`areaServed` and the cabin features (no prices while rates are set), and a `FAQPage` mirroring the visible FAQ. The schema questions
 and the on-page questions are generated from one list so they cannot drift;
 mismatched FAQ markup is what earns a manual action.
 
 Worth being honest about `FAQPage`: since Google's 2023 change, FAQ rich
 results are largely limited to authoritative government and health sites, so
 do not expect the accordion to show as stars in the SERP. It earns its place as
-real content answering real long-tail queries — "how much is a monthly RV space
+real content answering real long-tail queries — "how much is a monthly cabin
 in Kaplan", "how far is X from the Starbase Louisiana launch site" — and that
 copy is also what AI answer engines quote.
 
@@ -272,24 +278,24 @@ Rich Results Test on the live URL to confirm both JSON-LD blocks parse.
   paths, so these must be updated if the domain ever changes.
 - `og.png` is generated, not hand-drawn. To regenerate it after a copy change,
   re-render a 1200×630 card and overwrite the file; nothing else references it.
-- A JSON-LD `Campground` block in `<head>` carries the address, price range and
-  amenities for local search results. Keep its `email`, `priceRange` and address
-  in step with the page if you change them.
+- A JSON-LD `LodgingBusiness` block in `<head>` of the home page carries the
+  address and cabin features for local search results; the other pages point
+  to it. Keep its `email` and address in step with the page if you change
+  them, and add a `priceRange` once rates are set.
 
 ## Accessibility and robustness
 
-- The lot table is real HTML, so the prices work with JavaScript disabled and
-  are visible to search engines. The map is a progressive enhancement on top.
-- Map pads are keyboard focusable and announce their space, service and rate.
+- The cabins page is plain HTML with no script, so it works with JavaScript
+  disabled and is fully visible to search engines.
 - Scroll-reveal animations only arm when JavaScript runs, so content is never
   stuck invisible, and they are disabled under `prefers-reduced-motion`.
-- Verified in Chromium from 320px to 1440px: no horizontal overflow, no console
-  errors, and tooltips stay inside the map frame at every lot.
+- Verified in Chromium from 320px to 1440px: no horizontal overflow and no
+  console errors.
 
 ## A note on content
 
-This page is deliberately guest-facing. None of the figures from the Phase 1 or
-Phase 2 financing binders — project cost, sources and uses, NOI, DSCR, loan
+This page is deliberately guest-facing. None of the figures from the
+financing binders — project cost, sources and uses, NOI, DSCR, loan
 amounts, pro forma — appear anywhere in it, and they shouldn't. Rates are
-labelled as planned opening rates, and the footer carries a development
-disclaimer plus a non-affiliation notice regarding SpaceX.
+not shown yet ("coming soon"), and the footer carries a development disclaimer
+plus a non-affiliation notice regarding SpaceX.
