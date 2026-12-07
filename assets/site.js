@@ -34,10 +34,10 @@ var yr = document.getElementById('year'); if (yr) yr.textContent = new Date().ge
      attribute, not the "name" input. */
   var $ = function (id) { return document.getElementById(id); };
 
-  /* Where reservations land. Assembled at runtime so scrapers reading the
-     raw HTML don't harvest it. Swap back to 'stay@therocketfarm.com' once
-     that forwarder exists at Namecheap. */
-  var TO = ['admin', 'nohm.app'].join('@');
+  /* Where reservations land: the same public address as the footer.
+     Assembled at runtime so scrapers reading the raw HTML don't harvest it.
+     The stay@ forwarder must exist at Namecheap or these bounce. */
+  var TO = ['stay', 'therocketfarm.com'].join('@');
   var PAY_LINK = '';                     // e.g. 'https://buy.stripe.com/xxxx' — leave empty until it exists
   if (PAY_LINK) {
     var pr = document.getElementById('pay-row'), pl = document.getElementById('pay-link');
@@ -78,7 +78,7 @@ var yr = document.getElementById('year'); if (yr) yr.textContent = new Date().ge
     msg.style.borderColor = '';
     msg.style.background  = '';
     msg.innerHTML = 'Thanks, ' + name.replace(/[<>&]/g, '') +
-      ' — your email app should be opening with the details filled in. We will get back to you personally, and you will hear rates first. ' +
+      ' — your email app should be opening with the details filled in. We will get back to you personally. ' +
       'If it didn\'t, send them to <a href="mailto:' + TO + '">' + TO + '</a>.';
 
     window.location.href = href;

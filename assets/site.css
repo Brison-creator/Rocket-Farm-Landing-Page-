@@ -777,14 +777,14 @@ h2.tagline{font-weight:500;letter-spacing:-.01em;line-height:1.32}
 .card p{color:var(--muted);font-size:.95rem}
 .card .note{margin-top:auto;padding-top:.9rem;border-top:1px solid var(--line);font-family:var(--font-display);font-weight:500;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
 
-/* ---------- Cabins ---------- */
-.cabin-grid{display:grid;gap:.9rem;grid-template-columns:repeat(2,1fr)}
-@media (min-width:760px){.cabin-grid{grid-template-columns:repeat(3,1fr);gap:1.1rem}}
-.cabin{position:relative;display:flex;flex-direction:column;gap:.6rem;border:1px solid var(--line);border-radius:var(--radius-lg);background:linear-gradient(180deg,rgba(var(--ink-rgb),.055),rgba(var(--ink-rgb),.015));padding:1.3rem}
-.cabin h3{font-size:1.12rem}
-.cabin p{color:var(--muted);font-size:.88rem;margin:0}
-.cabin-tag{margin-top:auto;padding-top:.7rem;border-top:1px solid var(--line);font-family:var(--font-display);font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
-@media (max-width:420px){.cabin{padding:1.05rem}.cabin p{font-size:.84rem}}
+/* ---------- Launch Pod cards ---------- */
+.pod-grid{display:grid;gap:.9rem;grid-template-columns:repeat(2,1fr)}
+@media (min-width:760px){.pod-grid{grid-template-columns:repeat(3,1fr);gap:1.1rem}}
+.pod{position:relative;display:flex;flex-direction:column;gap:.6rem;border:1px solid var(--line);border-radius:var(--radius-lg);background:linear-gradient(180deg,rgba(var(--ink-rgb),.055),rgba(var(--ink-rgb),.015));padding:1.3rem}
+.pod h3{font-size:1.12rem}
+.pod p{color:var(--muted);font-size:.88rem;margin:0}
+.pod-tag{margin-top:auto;padding-top:.7rem;border-top:1px solid var(--line);font-family:var(--font-display);font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+@media (max-width:420px){.pod{padding:1.05rem}.pod p{font-size:.84rem}}
 
 /* ---------- Pricing tiers ---------- */
 .tiers{display:grid;gap:1.1rem;grid-template-columns:1fr}
@@ -1247,3 +1247,37 @@ header.open .nav-toggle .x{display:block}
 .owners-photo img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line-strong);display:block}
 .owners-photo figcaption{font-size:.92rem;color:var(--faint);margin-top:.7rem}
 .owners-photo figcaption b{color:rgb(var(--ink-rgb))}
+
+/* ---------- Launch Pods: renders, rates table, feature groups ---------- */
+.render{margin:clamp(1.4rem,3vw,2.2rem) 0 0;max-width:900px}
+.render img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line-strong);display:block}
+.render figcaption{font-size:.88rem;color:var(--faint);margin-top:.65rem}
+.render-plan{max-width:640px}
+.render-plan img{background:#fff}
+.render-pair{display:grid;gap:1.1rem;grid-template-columns:1fr;margin-top:clamp(1.4rem,3vw,2.2rem)}
+.render-pair .render{margin:0;max-width:none}
+@media (min-width:820px){.render-pair{grid-template-columns:1fr 1fr}}
+.selling{font-family:var(--font-display);font-weight:500;font-size:clamp(1.02rem,1.6vw,1.2rem);line-height:1.5;max-width:62ch;
+  border-left:3px solid var(--amber);padding-left:1rem;margin:1.2rem 0 0}
+.rates-wrap{max-width:760px}
+.rates{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;font-size:.96rem}
+.rates th,.rates td{text-align:left;padding:.85rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
+.rates thead th{font-family:var(--font-display);font-weight:500;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);background:rgba(var(--ink-rgb),.04)}
+.rates tbody th{font-weight:600}
+.rates tbody th small{display:block;font-weight:400;color:var(--faint);font-size:.82rem;margin-top:.15rem}
+.rates td b{font-family:var(--font-display);font-size:1.15rem;white-space:nowrap}
+.rates td{color:var(--muted)}
+.rates tbody tr:last-child th,.rates tbody tr:last-child td{border-bottom:0}
+.rates-inc{margin:1rem 0 0;font-weight:600}
+.rates-wrap .fine{margin-top:.5rem}
+@media (max-width:520px){
+  .rates{font-size:.9rem}
+  .rates th,.rates td{padding:.7rem .65rem}
+  .rates td b{font-size:1.02rem}
+}
+.feature-groups{display:grid;gap:1.1rem;grid-template-columns:1fr;margin-top:1.6rem}
+@media (min-width:620px){.feature-groups{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.feature-groups{grid-template-columns:repeat(3,1fr)}}
+.layout-list{margin:1.4rem 0 0;padding-left:1.2rem;display:grid;gap:.5rem;color:var(--muted);max-width:70ch}
+.layout-list b{color:rgb(var(--ink-rgb))}
+@media (min-width:820px){.phases.phases-4{grid-template-columns:1fr 1fr}}
