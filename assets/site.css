@@ -777,14 +777,14 @@ h2.tagline{font-weight:500;letter-spacing:-.01em;line-height:1.32}
 .card p{color:var(--muted);font-size:.95rem}
 .card .note{margin-top:auto;padding-top:.9rem;border-top:1px solid var(--line);font-family:var(--font-display);font-weight:500;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
 
-/* ---------- Launch Pod cards ---------- */
-.pod-grid{display:grid;gap:.9rem;grid-template-columns:repeat(2,1fr)}
-@media (min-width:760px){.pod-grid{grid-template-columns:repeat(3,1fr);gap:1.1rem}}
-.pod{position:relative;display:flex;flex-direction:column;gap:.6rem;border:1px solid var(--line);border-radius:var(--radius-lg);background:linear-gradient(180deg,rgba(var(--ink-rgb),.055),rgba(var(--ink-rgb),.015));padding:1.3rem}
-.pod h3{font-size:1.12rem}
-.pod p{color:var(--muted);font-size:.88rem;margin:0}
-.pod-tag{margin-top:auto;padding-top:.7rem;border-top:1px solid var(--line);font-family:var(--font-display);font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
-@media (max-width:420px){.pod{padding:1.05rem}.pod p{font-size:.84rem}}
+/* ---------- cabin cards ---------- */
+.cabin-grid{display:grid;gap:.9rem;grid-template-columns:repeat(2,1fr)}
+@media (min-width:760px){.cabin-grid{grid-template-columns:repeat(3,1fr);gap:1.1rem}}
+.cabin{position:relative;display:flex;flex-direction:column;gap:.6rem;border:1px solid var(--line);border-radius:var(--radius-lg);background:linear-gradient(180deg,rgba(var(--ink-rgb),.055),rgba(var(--ink-rgb),.015));padding:1.3rem}
+.cabin h3{font-size:1.12rem}
+.cabin p{color:var(--muted);font-size:.88rem;margin:0}
+.cabin-tag{margin-top:auto;padding-top:.7rem;border-top:1px solid var(--line);font-family:var(--font-display);font-weight:500;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+@media (max-width:420px){.cabin{padding:1.05rem}.cabin p{font-size:.84rem}}
 
 /* ---------- Pricing tiers ---------- */
 .tiers{display:grid;gap:1.1rem;grid-template-columns:1fr}
@@ -1227,7 +1227,7 @@ header.open .nav-toggle .x{display:block}
 .owners-photo figcaption{font-size:.92rem;color:var(--faint);margin-top:.7rem}
 .owners-photo figcaption b{color:rgb(var(--ink-rgb))}
 
-/* ---------- Launch Pods: renders, rate block, feature groups ---------- */
+/* ---------- cabins: renders, rate block, feature groups ---------- */
 .render{margin:clamp(1.4rem,3vw,2.2rem) 0 0;max-width:900px}
 .render img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line-strong);display:block}
 .render figcaption{font-size:.88rem;color:var(--faint);margin-top:.65rem}

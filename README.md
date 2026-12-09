@@ -1,20 +1,20 @@
 # Rocket Farm — landing page
 
-The website for **Rocket Farm LLC**, which is building **Launch Pods** at
+The website for **Rocket Farm LLC**, which is building **cabins** at
 10729 Farmer Road, Kaplan, Louisiana (Vermilion Parish). Static HTML, no
 framework: GitHub Pages serves the files as they are.
 
-**Naming.** The units are called Launch Pods. On first mention on each page the
-copy says what they are ("Launch Pods are small private cabins"), so nobody
-reads it as a trailer, RV or prefab. After that it is "Launch Pod(s)" or
-"pod(s)". Do not use "cabin" anywhere else.
+**Naming.** The units are called cabins. On first mention on each page the
+copy says what they are ("cabins are small private cabins"), so nobody
+reads it as a trailer, RV or prefab. After that it is "cabin(s)" or
+"cabin(s)". Do not use "cabin" anywhere else.
 
-**The facts the copy is written from.** 12 Launch Pods in the first two phases:
-Phase 1 is pods 01-06 (north row), Phase 2 is pods 07-12 (south row, on the
-pond). Space is held for six more; the general store is a later phase. Each pod
+**The facts the copy is written from.** 12 cabins in the first two phases:
+Phase 1 is cabins 01-06 (north row), Phase 2 is cabins 07-12 (south row, on the
+pond). Space is held for six more; the general store is a later phase. Each cabin
 is 16 x 24 ft (384 sq ft) plus an 8 x 16 ft screened porch, raised about 8 ft
 on wood posts, fully furnished, and sleeps up to four. Rocket Farm opens as
-long-term rentals only: Launch Pods rent by the month and the minimum stay is
+long-term rentals only: cabins rent by the month and the minimum stay is
 30 nights. The only rate is $2,700 per month (works out to $90 a night), with
 electricity, water, sewer and trash included. There are no nightly or weekly
 rates, and the copy is not aimed at short-stay visitors.
@@ -25,13 +25,13 @@ Seven pages (plus the 404) share one stylesheet and one script:
 
 | URL             | File                    | What's on it                                         |
 |-----------------|-------------------------|------------------------------------------------------|
-| `/`             | `index.html`            | Hero, at-a-glance stats, what a Launch Pod is, the monthly rate, who it's for, location with the town sign, the phases and planned extras, crew and corporate block booking, reservation form |
-| `/spaces/`      | `spaces/index.html`     | Launch Pods: grouped feature list, floor plan, concept renderings, the monthly rate, cards for pods 01-12 |
+| `/`             | `index.html`            | Hero, at-a-glance stats, what each cabin is, the monthly rate, who it's for, location with the town sign, the phases and planned extras, crew and corporate block booking, reservation form |
+| `/spaces/`      | `spaces/index.html`     | cabins: grouped feature list, floor plan, concept renderings, the monthly rate, cards for cabins 01-12 |
 | `/plan/`        | `plan/index.html`       | Site plan in words with the aerial rendering, Phase 1, Phase 2, later phases and the view deck |
 | `/directions/`  | `directions/index.html` | Louisiana map, distances, live-drive-time links, the gate |
 | `/faq/`         | `faq/index.html`        | The FAQ with matching FAQPage schema |
 | `/kaplan/`      | `kaplan/index.html`     | Where to eat in Kaplan: local restaurants with map links |
-| `/starbase-louisiana/` | `starbase-louisiana/index.html` | Staying near Starbase Louisiana: distances, Launch Pods, who stays, questions with FAQPage schema |
+| `/starbase-louisiana/` | `starbase-louisiana/index.html` | Staying near Starbase Louisiana: distances, cabins, who stays, questions with FAQPage schema |
 
 `assets/site.css` holds all styling and `assets/site.js` all behaviour (scroll
 reveal, form, mobile menu, day/night sky, crew button). Each script block checks for the elements it needs, so it is safe on
@@ -55,23 +55,23 @@ menu) stores a choice in that browser, and the footer offers "Back to
 automatic". Theme colours are CSS tokens (`--ink-rgb`, `--bg-rgb`, and the
 named ones) under `:root[data-theme="day"]` at the end of `site.css`.
 
-## Editing the Launch Pods page
+## Editing the cabins page
 
-The Launch Pods page (`spaces/index.html`, still served at `/spaces/` so old
-links keep working) is plain HTML, with no script behind it. Each pod is one
-card in the `.pod-grid` block:
+The cabins page (`spaces/index.html`, still served at `/spaces/` so old
+links keep working) is plain HTML, with no script behind it. Each cabin is one
+card in the `.cabin-grid` block:
 
 ```html
-<article class="pod">
+<article class="cabin">
   <div class="card-icon" aria-hidden="true"><svg ...></svg></div>
-  <h3>Launch Pod 01</h3>
+  <h3>Cabin 01</h3>
   <p>North row &middot; 384 sq ft &middot; south-facing screened porch</p>
-  <span class="pod-tag">Phase 1</span>
+  <span class="cabin-tag">Phase 1</span>
 </article>
 ```
 
 The grid is two columns on a phone and three from 760px up, so add cards in
-sixes to keep the rows even. The pod count also appears as plain text on the
+sixes to keep the rows even. The cabin count also appears as plain text on the
 home page, the plan page, the Starbase Louisiana page and the FAQ. Search for
 "12", "twelve" and "six" when the count changes.
 
@@ -83,7 +83,7 @@ Under each rate block is the line "Rates do not include any applicable taxes.
 Rental terms are being finalized." Lease terms, deposits and cancellation rules
 stay off the site until the attorney has reviewed them.
 
-**Concept renderings.** The `launch-pod*-concept*.webp` images in `img/` are 3D
+**Concept renderings.** The `launch-cabin*-concept*.webp` images in `img/` are 3D
 renderings, not photos. Every one carries a caption saying it is a concept
 rendering and not built yet. Keep that caption until there is a real photo to
 replace it. The floor plan is captioned "drawn to scale, sizes are approximate".
@@ -117,7 +117,7 @@ forwarder exists at Namecheap before publishing, or form enquiries bounce.
 **If a deposit is ever taken online:** create a Stripe Payment Link (or Square /
 PayPal) and set `PAY_LINK` in `assets/site.js`; a "Pay your deposit" button
 appears under the form. Whatever the terms, keep the promise that a deposit is
-refunded in full if Rocket Farm does not open or cannot deliver the Launch Pod. A
+refunded in full if Rocket Farm does not open or cannot deliver the cabin. A
 deposit kept when the business fails to deliver is not enforceable and is the
 textbook chargeback case.
 
@@ -242,14 +242,14 @@ viewport on focus. Every touch target is at least 44px high at 320-430px. No
 horizontal overflow at any width from 320px up.
 
 **Structured data:** two JSON-LD blocks — a `LodgingBusiness` with address,
-`areaServed`, the Launch Pod features and `priceRange`, and a `FAQPage` mirroring the visible FAQ. The schema questions
+`areaServed`, the cabin features and `priceRange`, and a `FAQPage` mirroring the visible FAQ. The schema questions
 and the on-page questions are generated from one list so they cannot drift;
 mismatched FAQ markup is what earns a manual action.
 
 Worth being honest about `FAQPage`: since Google's 2023 change, FAQ rich
 results are largely limited to authoritative government and health sites, so
 do not expect the accordion to show as stars in the SERP. It earns its place as
-real content answering real long-tail queries — "how much does a Launch Pod
+real content answering real long-tail queries — "how much does a cabin
 cost", "how far is X from the Starbase Louisiana launch site" — and that
 copy is also what AI answer engines quote.
 
@@ -272,13 +272,13 @@ Rich Results Test on the live URL to confirm both JSON-LD blocks parse.
 - `og.png` is generated, not hand-drawn. To regenerate it after a copy change,
   re-render a 1200×630 card and overwrite the file; nothing else references it.
 - A JSON-LD `LodgingBusiness` block in `<head>` of the home page carries the
-  address and Launch Pod features for local search results; the other pages point
+  address and cabin features for local search results; the other pages point
   to it. Keep its `email` and address in step with the page if you change
   them, and update `priceRange` if the rate changes.
 
 ## Accessibility and robustness
 
-- The Launch Pods page is plain HTML with no script, so it works with JavaScript
+- The cabins page is plain HTML with no script, so it works with JavaScript
   disabled and is fully visible to search engines.
 - Scroll-reveal animations only arm when JavaScript runs, so content is never
   stuck invisible, and they are disabled under `prefers-reduced-motion`.
