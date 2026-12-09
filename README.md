@@ -12,8 +12,8 @@ reads it as a trailer, RV or prefab. After that it is "cabin(s)" or
 **The facts the copy is written from.** 12 cabins in the first two phases:
 Phase 1 is cabins 01-06 (north row), Phase 2 is cabins 07-12 (south row, on the
 pond). Space is held for six more; the general store is a later phase. Each cabin
-is 16 x 24 ft (384 sq ft) plus an 8 x 16 ft screened porch, raised about 8 ft
-on wood posts, fully furnished, and sleeps up to four. Rocket Farm opens as
+is 16 x 24 ft (384 sq ft) plus an 8 x 16 ft screened porch, raised about 4 ft
+on piers with front steps, fully furnished, and sleeps up to four. Rocket Farm opens as
 long-term rentals only: cabins rent by the month and the minimum stay is
 30 nights. The only rate is $2,700 per month (works out to $90 a night), with
 electricity, water, sewer and trash included. There are no nightly or weekly
@@ -88,7 +88,7 @@ renderings, not photos. Every one carries a caption saying it is a concept
 rendering and not built yet. Keep that caption until there is a real photo to
 replace it. The floor plan is captioned "drawn to scale, sizes are approximate".
 
-**Planned, not built.** Free Starlink Wi-Fi, the gated entrance, the general
+**Planned, not built.** Free Starlink Wi-Fi, the general
 store, the fire pit and the mini observatory are labelled "planned, not built
 yet" wherever they appear. Drop the label as each one is finished.
 
